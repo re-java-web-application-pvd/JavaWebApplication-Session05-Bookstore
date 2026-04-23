@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết sách</title>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header(${pageTitle})"></div>
+
+<div th:if="${book != null}">
+    <h2>Thông tin chi tiết sách</h2>
+    <p><strong>Mã số:</strong> <span th:text="${book.id}"></span></p>
+    <p><strong>Tên sách:</strong> <span th:text="${book.name}"></span></p>
+    <p><strong>Tác giả:</strong> <span th:text="${book.author}"></span></p>
+    <p><strong>Giá bán:</strong> <span th:text="${book.price}"></span></p>
+</div>
+
+<div th:if="${book == null}">
+    <h2>Không tìm thấy sách</h2>
+</div>
+
+<p>
+    <a th:href="@{/books}">Quay lại danh sách</a>
+</p>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
